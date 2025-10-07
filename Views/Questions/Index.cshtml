@@ -1,0 +1,16 @@
+﻿@model IEnumerable<WW2QuizWebApp.Models.Question>
+
+<h2>WW2 Quiz</h2>
+<form method="post" asp-action="SubmitQuiz">
+    @foreach (var q in Model)
+    {
+        <div>
+            <p>@q.QuestionText</p>
+            <input type="radio" name="answers[@q.Id]" value="A" /> @q.OptionA<br />
+            <input type="radio" name="answers[@q.Id]" value="B" /> @q.OptionB<br />
+            <input type="radio" name="answers[@q.Id]" value="C" /> @q.OptionC<br />
+            <input type="radio" name="answers[@q.Id]" value="D" /> @q.OptionD<br />
+        </div>
+    }
+    <button type="submit">Submit Quiz</button>
+</form>
