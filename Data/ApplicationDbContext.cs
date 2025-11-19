@@ -10,6 +10,7 @@ namespace WW2QuizWebApp.Data
         {
         }
 
+        public DbSet<User> Users { get; set; }
         public DbSet<Question> Questions { get; set; }
     }
 }

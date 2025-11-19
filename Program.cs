@@ -7,6 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+// Add session support
+builder.Services.AddSession();
+
 // Add the database context BEFORE building the app
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -17,6 +20,20 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+    // Seed a test user only if none exist
+    if (!context.Users.Any())
+    {
+        var user = new User
+        {
+            Username = "admin",
+            Password = "admin123"
+        };
+
+        context.Users.Add(user);
+        context.SaveChanges();
+        Console.WriteLine("Test user added!");
+    }
 
     if (!context.Questions.Any())
     {
@@ -48,10 +65,13 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// ENABLE SESSION
+app.UseSession();
+
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();
