@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/Controllers/HomeController.cs
+/Views/Home/Index.cshtml
+/Views/Home/Privacy.cshtml
