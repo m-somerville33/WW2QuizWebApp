@@ -18,5 +18,30 @@ namespace WW2QuizWebApp.Controllers
             var questions = _context.Questions.ToList();
             return View(questions);
         }
+
+        [HttpPost]
+        public IActionResult SubmitQuiz(Dictionary<int, string> answers)
+        {
+            int score = 0;
+            var questions = _context.Questions.ToList();
+
+            foreach (var q in questions)
+            {
+                if (answers.ContainsKey(q.Id))
+                {
+                    var userAnswer = answers[q.Id];
+                    if (userAnswer == q.CorrectOption)
+                    {
+                        score++;
+                    }
+                }
+            }
+
+            ViewBag.Score = score;
+            ViewBag.Total = questions.Count;
+
+            return View("QuizResults");
+        }
     }
 }
+
