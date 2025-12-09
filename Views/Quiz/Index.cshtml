@@ -1,0 +1,43 @@
+﻿@model WW2QuizWebApp.Models.Question
+@{
+    ViewData["Title"] = "Quiz";
+    int questionNumber = ViewBag.QuestionNumber;
+    int totalQuestions = ViewBag.TotalQuestions;
+    string selectedAnswer = ViewBag.SelectedAnswer;
+}
+
+<h2>Question @(questionNumber + 1) of @totalQuestions</h2>
+<p><strong>@Model.QuestionText</strong></p>
+
+<form asp-action="Index" method="post">
+    <input type="hidden" name="questionNumber" value="@questionNumber" />
+
+    <div class="mb-2">
+        <button type="submit" name="selectedAnswer" value="A" class="btn btn-outline-primary @(selectedAnswer == "A" ? "active" : "")">@Model.OptionA</button>
+    </div>
+    <div class="mb-2">
+        <button type="submit" name="selectedAnswer" value="B" class="btn btn-outline-primary @(selectedAnswer == "B" ? "active" : "")">@Model.OptionB</button>
+    </div>
+    <div class="mb-2">
+        <button type="submit" name="selectedAnswer" value="C" class="btn btn-outline-primary @(selectedAnswer == "C" ? "active" : "")">@Model.OptionC</button>
+    </div>
+    <div class="mb-2">
+        <button type="submit" name="selectedAnswer" value="D" class="btn btn-outline-primary @(selectedAnswer == "D" ? "active" : "")">@Model.OptionD</button>
+    </div>
+
+    <div class="mt-3">
+        @if (questionNumber > 0)
+        {
+            <button type="submit" name="action" value="Previous" class="btn btn-secondary">Previous</button>
+        }
+
+        @if (questionNumber < totalQuestions - 1)
+        {
+            <button type="submit" name="action" value="Next" class="btn btn-primary">Next</button>
+        }
+        else
+        {
+            <button type="submit" name="action" value="Submit" class="btn btn-success">Submit Quiz</button>
+        }
+    </div>
+</form>

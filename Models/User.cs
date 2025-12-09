@@ -1,16 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace WW2QuizWebApp.Models
+﻿namespace WW2QuizWebApp.Models
 {
+    // Represents a user in the quiz app
     public class User
     {
-        [Key]
-        public int Id { get; set; }
-
-        [Required]
-        public string Username { get; set; } = string.Empty;
-
-        [Required]
-        public string Password { get; set; } = string.Empty;
+        public int Id { get; set; }             // Primary key
+        public string Username { get; set; }    // User's login name
+        public string Password { get; set; }    // User's password
     }
 }

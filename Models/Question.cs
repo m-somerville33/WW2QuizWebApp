@@ -1,28 +1,14 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace WW2QuizWebApp.Models
+﻿namespace WW2QuizWebApp.Models
 {
+    // Represents a quiz question
     public class Question
     {
-        [Key]
-        public int Id { get; set; }
-
-        [Required]
-        public string QuestionText { get; set; } = string.Empty;
-
-        [Required]
-        public string OptionA { get; set; } = string.Empty;
-
-        [Required]
-        public string OptionB { get; set; } = string.Empty;
-
-        [Required]
-        public string OptionC { get; set; } = string.Empty;
-
-        [Required]
-        public string OptionD { get; set; } = string.Empty;
-
-        [Required]
-        public string CorrectOption { get; set; } = string.Empty;
+        public int Id { get; set; }           // Primary key
+        public string QuestionText { get; set; }   // The question itself
+        public string OptionA { get; set; }        // Answer option A
+        public string OptionB { get; set; }        // Answer option B
+        public string OptionC { get; set; }        // Answer option C
+        public string OptionD { get; set; }        // Answer option D
+        public string CorrectOption { get; set; }  // Correct answer (A, B, C, or D)
     }
 }

@@ -1,4 +1,4 @@
-namespace WW2QuizWebApp.Models
+﻿namespace WW2QuizWebApp.Models
 {
     public class ErrorViewModel
     {

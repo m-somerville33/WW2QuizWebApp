@@ -1,0 +1,27 @@
+﻿@model WW2QuizWebApp.Models.QuizResultViewModel
+
+@{
+    ViewData["Title"] = "Quiz Results";
+}
+
+<h2>Quiz Results</h2>
+<p>Your score: @Model.Score / @Model.Total</p>
+
+<div style="display: flex; overflow-x: auto; gap: 20px; padding: 10px;">
+    @foreach (var q in Model.QuestionResults)
+    {
+        <div style="min-width: 300px; border: 1px solid #ccc; padding: 10px; border-radius: 8px; flex-shrink: 0;">
+            <p><strong>@q.QuestionText</strong></p>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li style="color:@(q.UserAnswer == "A" ? (q.CorrectAnswer == "A" ? "green" : "red") : "black")">A: @q.OptionA</li>
+                <li style="color:@(q.UserAnswer == "B" ? (q.CorrectAnswer == "B" ? "green" : "red") : "black")">B: @q.OptionB</li>
+                <li style="color:@(q.UserAnswer == "C" ? (q.CorrectAnswer == "C" ? "green" : "red") : "black")">C: @q.OptionC</li>
+                <li style="color:@(q.UserAnswer == "D" ? (q.CorrectAnswer == "D" ? "green" : "red") : "black")">D: @q.OptionD</li>
+            </ul>
+            <p>Your answer: @(q.UserAnswer ?? "No answer")</p>
+            <p>Correct answer: @q.CorrectAnswer</p>
+        </div>
+    }
+</div>
+
+<a class="btn btn-primary mt-3" asp-controller="Home" asp-action="Index">Back to Home</a>
